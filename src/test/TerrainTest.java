@@ -76,13 +76,9 @@ public class TerrainTest {
 		terrain = new Terrain(3,3);
 		terrain.initCells(new int[][] {{0,0},{1,1},{2,2}});
 		String display = terrain.toString();
-		String expected_display = """
-				X . .
-				. X .
-				. . X
-				""";
+		String expected = "X . . \n" + ". X . \n" + ". . X \n";
 		
-		assertEquals(expected_display,display);
+		assertEquals(expected,display);
 	}
 	
 	

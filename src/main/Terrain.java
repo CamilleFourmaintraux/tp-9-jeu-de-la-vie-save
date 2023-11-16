@@ -36,5 +36,20 @@ public class Terrain {
 		return numberNeighbor;
 	}
 	
-	
+	@Override
+	public String toString() {
+		StringBuilder res = new StringBuilder(); 
+		for (int i = 0; i < plateau.length; i++) {
+			for (int j = 0; j < plateau.length; j++) {
+				if(this.getStatus(i, j)) {
+					res.append("X");
+				}else {
+					res.append(".");
+				}
+				res.append(" ");
+			}
+			res.append("\n");
+		}
+		return res.toString();
+	}
 }
