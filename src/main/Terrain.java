@@ -7,7 +7,7 @@ public class Terrain {
 		this.plateau = new boolean[height][lentgh];
 	}
 	
-	public boolean getStatus(int x, int y) {
-		return plateau[y][x];
+	public boolean getStatus(int row, int col) {
+		return plateau[row][col];
 	}
 }

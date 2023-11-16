@@ -18,7 +18,7 @@ public class TerrainTest {
 	}
 	
 	@Test
-	public void test_getter_status(){
+	public void test_getter_status_dead(){
 		terrain = new Terrain(10,10);
 		boolean status = terrain.getStatus(1,2);
 		assertFalse(status);
