@@ -71,5 +71,19 @@ public class TerrainTest {
 		assertEquals(0,terrain.numberOfAliveNeighbor(10,9));
 	}
 	
+	@Test
+	public void test_to_string() {
+		terrain = new Terrain(3,3);
+		terrain.initCells(new int[][] {{0,0},{1,1},{2,2}});
+		String display = terrain.toString();
+		String expected_display = """
+				X . .
+				. X .
+				. . X
+				""";
+		
+		assertEquals(expected_display,display);
+	}
+	
 	
 }
