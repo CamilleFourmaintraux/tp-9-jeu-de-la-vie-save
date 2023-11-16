@@ -39,23 +39,6 @@ public class Terrain {
 		}
 		return numberNeighbor;
 	}
-	
-	@Override
-	public String toString() {
-		StringBuilder res = new StringBuilder(); 
-		for (int idxRow = 0; idxRow < plateau.length; idxRow++) {
-			for (int idwCol = 0; idwCol < plateau.length; idwCol++) {
-				if(this.getStatus(idxRow, idwCol)) {
-					res.append(ALIVE_CELL_CHAR);
-				}else {
-					res.append(DEAD_CELL_CHAR);
-				}
-				res.append(" ");
-			}
-			res.append("\n");
-		}
-		return res.toString();
-	}
 
 	public void updateCellStatus(int row, int col) {
 		int nbAliveNeighbor = this.numberOfAliveNeighbor(row, col);
@@ -78,6 +61,20 @@ public class Terrain {
 		}
 	}
 	
-	 
-	
+	@Override
+	public String toString() {
+		StringBuilder res = new StringBuilder(); 
+		for (int idxRow = 0; idxRow < plateau.length; idxRow++) {
+			for (int idwCol = 0; idwCol < plateau.length; idwCol++) {
+				if(this.getStatus(idxRow, idwCol)) {
+					res.append(ALIVE_CELL_CHAR);
+				}else {
+					res.append(DEAD_CELL_CHAR);
+				}
+				res.append(" ");
+			}
+			res.append("\n");
+		}
+		return res.toString();
+	}
 }
