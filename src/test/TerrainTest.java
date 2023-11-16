@@ -14,6 +14,7 @@ public class TerrainTest {
 	@Test
 	public void test_constructor_Terrain(){
 		terrain = new Terrain(10,10);
+		
 		assertEquals(terrain.plateau.length,10);
 		assertEquals(terrain.plateau[0].length,10);
 	}
@@ -21,16 +22,16 @@ public class TerrainTest {
 	@Test
 	public void test_getter_status_dead(){
 		terrain = new Terrain(10,10);
-		boolean status = terrain.getStatus(1,2);
-		assertFalse(status);
+		
+		assertFalse(terrain.getStatus(1,2));
 	}
 	
 	@Test
 	public void test_getter_status_alive(){
 		terrain = new Terrain(10,10);
 		terrain.setStatus(1,2,true);
-		boolean status = terrain.getStatus(1,2);
-		assertTrue(status);
+		
+		assertTrue(terrain.getStatus(1,2));
 	}
 	
 	@Test
@@ -47,6 +48,7 @@ public class TerrainTest {
 	public void test_init_cells() {
 		terrain = new Terrain(10,10);
 		terrain.initCells(new int[][] {{1,2},{4,5},{3,2}});
+		
 		assertTrue(terrain.getStatus(4, 5));
 		assertTrue(terrain.getStatus(1, 2));
 		assertTrue(terrain.getStatus(3, 2));

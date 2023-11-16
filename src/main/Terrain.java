@@ -15,9 +15,9 @@ public class Terrain {
 		this.plateau[row][col]=newStatus;
 	}
 
-	public void initCells(int[][] is) {
-		for (int i = 0; i < is.length; i++) {
-			this.setStatus(is[i][0], is[i][1], true);
+	public void initCells(int[][] cells) {
+		for (int iCell = 0; iCell < cells.length; iCell++) {
+			this.setStatus(cells[iCell][0], cells[iCell][1], true);
 		}
 	}
 }
