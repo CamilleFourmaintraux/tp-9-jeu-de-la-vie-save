@@ -10,4 +10,9 @@ public class Terrain {
 	public boolean getStatus(int row, int col) {
 		return plateau[row][col];
 	}
+
+	public void setStatus(int i, int j, boolean b) {
+		// TODO Auto-generated method stub
+		
+	}
 }
