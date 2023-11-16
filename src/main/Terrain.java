@@ -71,9 +71,9 @@ public class Terrain {
 	}
 
 	public void updatePlateau() {
-		for (int i = 0; i < plateau.length; i++) {
-			for (int j = 0; j < plateau[i].length; j++) {
-				this.updateCellStatus(i, j);
+		for (int idxRow = 0; idxRow < plateau.length; idxRow++) {
+			for (int idxCol = 0; idxCol < plateau[idxRow].length; idxCol++) {
+				this.updateCellStatus(idxRow, idxCol);
 			}
 		}
 	}

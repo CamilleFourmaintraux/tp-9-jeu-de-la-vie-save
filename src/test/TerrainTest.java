@@ -95,17 +95,16 @@ public class TerrainTest {
 	}
 	
 	@Test
-	public void test_update_Terrain() {
+	public void test_update_Plateau() {
 		terrain = new Terrain(10,10);
 		terrain.initCells(new int[][] {{1,2},{4,5},{3,2},{2,0},{1,1},{0,4}});
-		System.out.println(terrain.toString());
 	
 		terrain.updatePlateau();
 		
-		System.out.println(terrain.toString());
-		
 		assertTrue(terrain.getStatus(2, 2));
 		assertFalse(terrain.getStatus(4, 5));
+		assertTrue(terrain.getStatus(2, 3));
+		assertFalse(terrain.getStatus(0, 4));
 	}
 	
 	
