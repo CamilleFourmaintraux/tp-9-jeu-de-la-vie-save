@@ -1,6 +1,10 @@
 package main;
 
 public class Terrain {
+	
+	final char ALIVE_CELL_CHAR = 'X';
+	final char DEAD_CELL_CHAR = '.';
+	
 	public boolean[][] plateau;
 	
 	public Terrain(int height, int lentgh) {
@@ -39,12 +43,12 @@ public class Terrain {
 	@Override
 	public String toString() {
 		StringBuilder res = new StringBuilder(); 
-		for (int i = 0; i < plateau.length; i++) {
-			for (int j = 0; j < plateau.length; j++) {
-				if(this.getStatus(i, j)) {
-					res.append("X");
+		for (int idxRow = 0; idxRow < plateau.length; idxRow++) {
+			for (int idwCol = 0; idwCol < plateau.length; idwCol++) {
+				if(this.getStatus(idxRow, idwCol)) {
+					res.append(ALIVE_CELL_CHAR);
 				}else {
-					res.append(".");
+					res.append(DEAD_CELL_CHAR);
 				}
 				res.append(" ");
 			}

@@ -11,6 +11,7 @@ import main.Terrain;
 
 public class TerrainTest {
 	Terrain terrain;
+	int[][] cells_for_test = new int[][] {{1,2},{4,5},{3,2}};
 	
 	@Test
 	public void test_constructor_Terrain(){
@@ -55,7 +56,7 @@ public class TerrainTest {
 	@Test
 	public void test_init_cells() {
 		terrain = new Terrain(10,10);
-		terrain.initCells(new int[][] {{1,2},{4,5},{3,2}});
+		terrain.initCells(cells_for_test);
 		
 		assertTrue(terrain.getStatus(4, 5));
 		assertTrue(terrain.getStatus(1, 2));
@@ -65,7 +66,7 @@ public class TerrainTest {
 	@Test
 	public void test_number_of_alive_neighbor() {
 		terrain = new Terrain(10,10);
-		terrain.initCells(new int[][] {{1,2},{4,5},{3,2}});
+		terrain.initCells(cells_for_test);
 		
 		assertEquals(2,terrain.numberOfAliveNeighbor(2,2));
 		assertEquals(0,terrain.numberOfAliveNeighbor(10,9));
@@ -75,6 +76,7 @@ public class TerrainTest {
 	public void test_to_string() {
 		terrain = new Terrain(3,3);
 		terrain.initCells(new int[][] {{0,0},{1,1},{2,2}});
+		
 		String display = terrain.toString();
 		String expected = "X . . \n" + ". X . \n" + ". . X \n";
 		
