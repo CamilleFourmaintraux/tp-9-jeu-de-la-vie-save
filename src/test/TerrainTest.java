@@ -39,11 +39,8 @@ public class TerrainTest {
 		terrain.setStatus(4,5,true);
 		terrain.setStatus(1, 2, false);
 		
-		boolean statusAlive = terrain.getStatus(4, 5);
-		assertTrue(statusAlive);
-		
-		boolean statusDead = terrain.getStatus(1,2);
-		assertFalse(statusDead);
+		assertTrue(terrain.getStatus(4, 5));
+		assertFalse(terrain.getStatus(1,2));
 	}
 	
 	@Test

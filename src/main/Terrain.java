@@ -11,11 +11,7 @@ public class Terrain {
 		return plateau[row][col];
 	}
 
-	public void setStatus(int i, int j, boolean b) {
-		this.plateau[i][j]=b;
-	}
-	
-	public void initCells(int[][] cells) {
-		
+	public void setStatus(int row, int col, boolean newStatus) {
+		this.plateau[row][col]=newStatus;
 	}
 }
