@@ -2,6 +2,7 @@ package test;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
 
 import org.junit.Test;
@@ -24,6 +25,13 @@ public class TerrainTest {
 		terrain = new Terrain(10,10);
 		
 		assertFalse(terrain.getStatus(1,2));
+	}
+	
+	@Test
+	public void test_getter_exception() {
+		terrain = new Terrain(10,10);
+		
+		assertThrows(IndexOutOfBoundsException.class, () -> terrain.getStatus(12,11));
 	}
 	
 	@Test
@@ -54,6 +62,13 @@ public class TerrainTest {
 		assertTrue(terrain.getStatus(3, 2));
 	}
 	
+	@Test
+	public void test_number_of_alive_neighbor() {
+		terrain = new Terrain(10,10);
+		terrain.initCells(new int[][] {{1,2},{4,5},{3,2}});
+		
+		assertEquals(terrain.numberOfAliveNeighbor(2,2),2);
+	}
 	
 	
 }

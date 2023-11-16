@@ -20,4 +20,9 @@ public class Terrain {
 			this.setStatus(cells[iCell][0], cells[iCell][1], true);
 		}
 	}
+
+	public int numberOfAliveNeighbor(int i, int j) {
+		// TODO Auto-generated method stub
+		return 0;
+	}
 }
