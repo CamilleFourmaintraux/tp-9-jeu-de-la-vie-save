@@ -8,6 +8,6 @@ public class Terrain {
 	}
 	
 	public boolean getStatus(int x, int y) {
-		return false;
+		return plateau[y][x];
 	}
 }
