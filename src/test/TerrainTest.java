@@ -68,6 +68,7 @@ public class TerrainTest {
 		terrain.initCells(new int[][] {{1,2},{4,5},{3,2}});
 		
 		assertEquals(2,terrain.numberOfAliveNeighbor(2,2));
+		assertEquals(0,terrain.numberOfAliveNeighbor(10,9));
 	}
 	
 	

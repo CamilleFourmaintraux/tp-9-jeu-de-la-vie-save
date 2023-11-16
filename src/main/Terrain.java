@@ -1,7 +1,5 @@
 package main;
 
-import java.util.Iterator;
-
 public class Terrain {
 	public boolean[][] plateau;
 	
@@ -23,15 +21,18 @@ public class Terrain {
 		}
 	}
 
-	public int numberOfAliveNeighbor(int y, int x) {
-		int cpt = 0;
-		for(int i = y-1; i<y+2; i++) {
-			for (int j = x-1; j < x+2; j++) {
-				if(this.getStatus(i, j)) {
-					cpt++;
-				}
+	public int numberOfAliveNeighbor(int row, int col) {
+		int numberNeighbor = 0;
+		
+		for(int idxRow = row-1; idxRow<row+2; idxRow++) {
+			for (int idxCol = col-1; idxCol < col+2; idxCol++) {
+				try {
+					if(this.getStatus(idxRow, idxCol)) {
+						numberNeighbor++;
+					}					
+				} catch (IndexOutOfBoundsException e) {}
 			}
 		}
-		return cpt;
+		return numberNeighbor;
 	}
 }
