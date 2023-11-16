@@ -12,7 +12,7 @@ public class Terrain {
 	}
 
 	public void setStatus(int i, int j, boolean b) {
-		// TODO Auto-generated method stub
+		this.plateau[i][j]=b;
 		
 	}
 }
