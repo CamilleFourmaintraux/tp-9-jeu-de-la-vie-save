@@ -46,6 +46,17 @@ public class TerrainTest {
 		assertFalse(statusDead);
 	}
 	
+	@Test
+	public void test_init_cells() {
+		terrain = new Terrain(10,10);
+		terrain.initCells(new int[][] {{1,2},{4,5},{3,2}});
+		boolean statusAlive = terrain.getStatus(4, 5);
+		assertTrue(statusAlive);
+		
+		boolean statusDead = terrain.getStatus(1,2);
+		assertFalse(statusDead);
+	}
+	
 	
 	
 }

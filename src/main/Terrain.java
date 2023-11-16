@@ -13,6 +13,9 @@ public class Terrain {
 
 	public void setStatus(int i, int j, boolean b) {
 		this.plateau[i][j]=b;
+	}
+	
+	public void initCells(int[][] cells) {
 		
 	}
 }
