@@ -6,6 +6,7 @@ public class Terrain {
 	final char DEAD_CELL_CHAR = '.';
 	
 	public boolean[][] plateau;
+	public boolean[][] previousGen;
 	
 	public Terrain(int height, int lentgh) {
 		this.plateau = new boolean[height][lentgh];
@@ -25,13 +26,13 @@ public class Terrain {
 		}
 	}
 
-	public int numberOfAliveNeighbor(int row, int col) {
+	public int numberOfAliveNeighbor(int row, int col, boolean[][] previousGen) {
 		int numberNeighbor = 0;
 		
 		for(int idxRow = row-1; idxRow<row+2; idxRow++) {
 			for (int idxCol = col-1; idxCol < col+2; idxCol++) {
 				try {
-					if(this.getStatus(idxRow, idxCol)) {
+					if(previousGen[idxRow][idxCol]) {
 						numberNeighbor++;
 					}					
 				} catch (IndexOutOfBoundsException e) {}
@@ -57,10 +58,10 @@ public class Terrain {
 		return res.toString();
 	}
 
-	public void updateCellStatus(int row, int col) {
-		int nbAliveNeighbor = this.numberOfAliveNeighbor(row, col);
+	public void updateCellStatus(int row, int col,boolean[][] previousGen) {
+		int nbAliveNeighbor = this.numberOfAliveNeighbor(row, col,previousGen);
 		if(nbAliveNeighbor>=2 && nbAliveNeighbor<=3) {
-			if(!this.getStatus(row, col)) {
+			if(!previousGen[row][col]) {
 				if(nbAliveNeighbor==3) {
 					this.setStatus(row, col, true);
 				}
@@ -70,10 +71,11 @@ public class Terrain {
 		}
 	}
 
-	public void updatePlateau() {
+	public void updatePlateau(boolean[][] previousGen) {
+		this.previousGen = plateau;
 		for (int idxRow = 0; idxRow < plateau.length; idxRow++) {
 			for (int idxCol = 0; idxCol < plateau[idxRow].length; idxCol++) {
-				this.updateCellStatus(idxRow, idxCol);
+				this.updateCellStatus(idxRow, idxCol, previousGen);
 			}
 		}
 	}
