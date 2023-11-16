@@ -94,5 +94,14 @@ public class TerrainTest {
 		assertFalse(terrain.getStatus(4, 5));
 	}
 	
+	@Test
+	public void test_update_Terrain() {
+		terrain = new Terrain(10,10);
+		terrain.initCells(cells_for_test);
+		terrain.updatePlateau();
+		assertTrue(terrain.getStatus(2, 1));
+		assertFalse(terrain.getStatus(4, 5));
+	}
+	
 	
 }

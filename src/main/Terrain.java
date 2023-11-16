@@ -69,5 +69,12 @@ public class Terrain {
 			this.setStatus(row, col, false);
 		}
 	}
+
+	public void updatePlateau() {
+		// TODO Auto-generated method stub
+		
+	}
+	
+	 
 	
 }
