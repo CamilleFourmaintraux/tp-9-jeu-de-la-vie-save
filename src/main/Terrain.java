@@ -57,16 +57,16 @@ public class Terrain {
 		return res.toString();
 	}
 
-	public void updateCellStatus(int x, int y) {
-		int cpt = this.numberOfAliveNeighbor(x, y);
-		if(cpt>=2&&cpt<=3) {
-			if(!this.getStatus(x, y)) {
-				if(cpt==3) {
-					this.setStatus(x, y, true);
+	public void updateCellStatus(int row, int col) {
+		int nbAliveNeighbor = this.numberOfAliveNeighbor(row, col);
+		if(nbAliveNeighbor>=2 && nbAliveNeighbor<=3) {
+			if(!this.getStatus(row, col)) {
+				if(nbAliveNeighbor==3) {
+					this.setStatus(row, col, true);
 				}
 			}
 		}else {
-			this.setStatus(x, y, false);
+			this.setStatus(row, col, false);
 		}
 	}
 	
