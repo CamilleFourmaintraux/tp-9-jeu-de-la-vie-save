@@ -58,8 +58,16 @@ public class Terrain {
 	}
 
 	public void updateCellStatus(int x, int y) {
-		// TODO Auto-generated method stub
-		
+		int cpt = this.numberOfAliveNeighbor(x, y);
+		if(cpt>=2&&cpt<=3) {
+			if(!this.getStatus(x, y)) {
+				if(cpt==3) {
+					this.setStatus(x, y, true);
+				}
+			}
+		}else {
+			this.setStatus(x, y, false);
+		}
 	}
 	
 }

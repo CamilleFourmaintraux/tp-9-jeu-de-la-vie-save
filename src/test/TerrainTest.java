@@ -92,6 +92,9 @@ public class TerrainTest {
 		
 		terrain.updateCellStatus(2,1);
 		assertTrue(terrain.getStatus(2, 1));
+		terrain.updateCellStatus(4,5);
+		assertFalse(terrain.getStatus(4, 5));
+		System.out.println(terrain.toString());
 	}
 	
 	
