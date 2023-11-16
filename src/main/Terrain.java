@@ -1,5 +1,7 @@
 package main;
 
+import java.util.Iterator;
+
 public class Terrain {
 	public boolean[][] plateau;
 	
@@ -21,8 +23,15 @@ public class Terrain {
 		}
 	}
 
-	public int numberOfAliveNeighbor(int i, int j) {
-		// TODO Auto-generated method stub
-		return 0;
+	public int numberOfAliveNeighbor(int y, int x) {
+		int cpt = 0;
+		for(int i = y-1; i<y+2; i++) {
+			for (int j = x-1; x < plateau.length; j++) {
+				if(this.getStatus(y, x)) {
+					cpt++;
+				}
+			}
+		}
+		return cpt;
 	}
 }
