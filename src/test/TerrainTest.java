@@ -67,9 +67,12 @@ public class TerrainTest {
 	public void test_number_of_alive_neighbor() {
 		terrain = new Terrain(10,10);
 		terrain.initCells(cells_for_test);
+		boolean[][] previousGen = new boolean[10][10];
+		terrain.copyGeneration(previousGen);
 		
-		assertEquals(2,terrain.numberOfAliveNeighbor(2,2));
-		assertEquals(0,terrain.numberOfAliveNeighbor(10,9));
+		assertEquals(2,terrain.numberOfAliveNeighbor(2,2,previousGen));
+		assertEquals(0,terrain.numberOfAliveNeighbor(9,9,previousGen));
+		assertThrows(IndexOutOfBoundsException.class, () -> terrain.numberOfAliveNeighbor(12,11,previousGen));
 	}
 	
 	@Test
@@ -87,23 +90,25 @@ public class TerrainTest {
 	public void test_update_Cell_status() {
 		terrain = new Terrain(10,10);
 		terrain.initCells(cells_for_test);
+		boolean[][] previousGen = new boolean[10][10];
+		terrain.copyGeneration(previousGen);
 		
-		terrain.updateCellStatus(2,1);
+		terrain.updateCellStatus(2,1,previousGen);
 		assertTrue(terrain.getStatus(2,1));
-		terrain.updateCellStatus(4,5);
+		terrain.updateCellStatus(4,5,previousGen);
 		assertFalse(terrain.getStatus(4, 5));
 	}
 	
 	@Test
 	public void test_update_Plateau() {
 		terrain = new Terrain(10,10);
-		terrain.initCells(new int[][] {{1,2},{4,5},{3,2},{2,0},{1,1},{0,4}});
-	
-		terrain.updatePlateau();
-		
-		assertTrue(terrain.getStatus(2, 2));
-		assertFalse(terrain.getStatus(4, 5));
+		terrain.initCells(new int[][] {{1,2},{4,5},{3,2},{2,0},{1,1},{0,4},{3,3},{4,1}});
+		boolean[][] previousGen = new boolean[10][10];
+		terrain.copyGeneration(previousGen);
+		terrain.updatePlateau(previousGen);
 		assertTrue(terrain.getStatus(2, 3));
+		assertFalse(terrain.getStatus(4, 5));
+		assertTrue(terrain.getStatus(3, 1));
 		assertFalse(terrain.getStatus(0, 4));
 	}
 	

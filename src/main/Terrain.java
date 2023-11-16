@@ -6,7 +6,6 @@ public class Terrain {
 	final char DEAD_CELL_CHAR = '.';
 	
 	public boolean[][] plateau;
-	public boolean[][] previousGen;
 	
 	public Terrain(int height, int lentgh) {
 		this.plateau = new boolean[height][lentgh];
@@ -26,7 +25,7 @@ public class Terrain {
 		}
 	}
 
-	public int numberOfAliveNeighbor(int row, int col, boolean[][] previousGen) {
+	public int numberOfAliveNeighbor(int row, int col,boolean[][] previousGen) {
 		int numberNeighbor = 0;
 		
 		for(int idxRow = row-1; idxRow<row+2; idxRow++) {
@@ -35,14 +34,21 @@ public class Terrain {
 					if(previousGen[idxRow][idxCol]) {
 						numberNeighbor++;
 					}					
-				} catch (IndexOutOfBoundsException e) {}
+				} catch (IndexOutOfBoundsException e) {
+					//Outside the map, so no neighbor
+				}
 			}
 		}
+		
+		if(this.getStatus(row, col)) {
+			numberNeighbor--;
+		}
+		
 		return numberNeighbor;
 	}
 
 	public void updateCellStatus(int row, int col,boolean[][] previousGen) {
-		int nbAliveNeighbor = this.numberOfAliveNeighbor(row, col,previousGen);
+		int nbAliveNeighbor = this.numberOfAliveNeighbor(row, col, previousGen);
 		if(nbAliveNeighbor>=2 && nbAliveNeighbor<=3) {
 			if(!previousGen[row][col]) {
 				if(nbAliveNeighbor==3) {
@@ -55,10 +61,9 @@ public class Terrain {
 	}
 
 	public void updatePlateau(boolean[][] previousGen) {
-		this.previousGen = plateau;
 		for (int idxRow = 0; idxRow < plateau.length; idxRow++) {
 			for (int idxCol = 0; idxCol < plateau[idxRow].length; idxCol++) {
-				this.updateCellStatus(idxRow, idxCol, previousGen);
+				this.updateCellStatus(idxRow, idxCol,previousGen);
 			}
 		}
 	}
@@ -79,4 +84,24 @@ public class Terrain {
 		}
 		return res.toString();
 	}
+	
+	public boolean sameGeneration(boolean[][] previousGen) {
+		for (int idxRow = 0; idxRow < plateau.length; idxRow++) {
+			for (int idxCol = 0; idxCol < plateau[idxRow].length; idxCol++) {
+				if( this.plateau[idxRow][idxCol] != previousGen[idxRow][idxCol] ) {
+					return false;
+				}
+			}
+		}
+		return true;
+	}
+	
+	public void copyGeneration(boolean[][] previousGen) {
+		for (int idxRow = 0; idxRow < plateau.length; idxRow++) {
+			for (int idxCol = 0; idxCol < plateau[idxRow].length; idxCol++) {
+				previousGen[idxRow][idxCol]=this.getStatus(idxRow, idxCol);
+			}
+		}
+	}
+	
 }
