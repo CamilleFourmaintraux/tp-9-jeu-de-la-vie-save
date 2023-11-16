@@ -71,8 +71,11 @@ public class Terrain {
 	}
 
 	public void updatePlateau() {
-		// TODO Auto-generated method stub
-		
+		for (int i = 0; i < plateau.length; i++) {
+			for (int j = 0; j < plateau[i].length; j++) {
+				this.updateCellStatus(i, j);
+			}
+		}
 	}
 	
 	 

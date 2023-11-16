@@ -89,7 +89,7 @@ public class TerrainTest {
 		terrain.initCells(cells_for_test);
 		
 		terrain.updateCellStatus(2,1);
-		assertTrue(terrain.getStatus(2, 1));
+		assertTrue(terrain.getStatus(2,1));
 		terrain.updateCellStatus(4,5);
 		assertFalse(terrain.getStatus(4, 5));
 	}
@@ -97,9 +97,14 @@ public class TerrainTest {
 	@Test
 	public void test_update_Terrain() {
 		terrain = new Terrain(10,10);
-		terrain.initCells(cells_for_test);
+		terrain.initCells(new int[][] {{1,2},{4,5},{3,2},{2,0},{1,1},{0,4}});
+		System.out.println(terrain.toString());
+	
 		terrain.updatePlateau();
-		assertTrue(terrain.getStatus(2, 1));
+		
+		System.out.println(terrain.toString());
+		
+		assertTrue(terrain.getStatus(2, 2));
 		assertFalse(terrain.getStatus(4, 5));
 	}
 	
