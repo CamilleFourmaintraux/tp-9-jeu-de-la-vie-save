@@ -1,6 +1,7 @@
 package test;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 
 import org.junit.Test;
 
@@ -15,4 +16,13 @@ public class TerrainTest {
 		assertEquals(terrain.plateau.length,10);
 		assertEquals(terrain.plateau[0].length,10);
 	}
+	
+	@Test
+	public void test_getter_status(){
+		boolean status = terrain.getStatus(1,2);
+		assertFalse(status);
+	}
+	
+	
+	
 }
