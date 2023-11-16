@@ -11,7 +11,7 @@ import main.Terrain;
 
 public class TerrainTest {
 	Terrain terrain;
-	int[][] cells_for_test = new int[][] {{1,2},{4,5},{3,2}};
+	int[][] cells_for_test = new int[][] {{1,2},{4,5},{3,2},{2,0}};
 	
 	@Test
 	public void test_constructor_Terrain(){
@@ -81,6 +81,17 @@ public class TerrainTest {
 		String expected = "X . . \n" + ". X . \n" + ". . X \n";
 		
 		assertEquals(expected,display);
+	}
+	
+	@Test
+	public void test_update_Cell_status() {
+		terrain = new Terrain(10,10);
+		terrain.initCells(cells_for_test);
+		
+		System.out.println(terrain.toString());
+		
+		terrain.updateCellStatus(2,1);
+		assertTrue(terrain.getStatus(2, 1));
 	}
 	
 	

@@ -56,4 +56,10 @@ public class Terrain {
 		}
 		return res.toString();
 	}
+
+	public void updateCellStatus(int x, int y) {
+		// TODO Auto-generated method stub
+		
+	}
+	
 }
